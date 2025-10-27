@@ -1,0 +1,124 @@
+/*basic preset*/
+@import url('https://fonts.googleapis.com/css2?family=Delius+Swash+Caps&family=Sour+Gummy:ital,wght@0,100..900;1,100..900&display=swap');
+
+/*Sour Gummy*/
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: "Sour Gummy", sans-serif;
+}
+
+body{
+    background: linear-gradient(135deg,#2A7F9B,#57B4C7);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container{
+    background-color: whitesmoke;
+    padding:2rem;
+    border-radius: 1rem;
+    width: 100%;
+    max-width: 800px;
+    box-shadow: 0 10px 25px black; /*This line creates a soft(25px), black shadow that extends 10 pixels directly below the element.*/
+}
+
+h1{
+    text-align: center;
+    margin-bottom: 1.5rem;
+    color:black;
+    position:relative;
+    padding-bottom: 0.5rem;
+    font-size: 2.8rem;
+}
+
+h1::after{
+    content:"";
+    position: absolute;
+    bottom:0;
+    left:50%;
+    transform: translateX(-50%);
+    width:50%;
+    height:3px;
+    background-color:darkorchid;
+    border-radius: 2px;
+}
+
+
+#generate-btn{
+    background: linear-gradient(90deg, #3F2B96 0%, #A8C0FF 100%);
+    color:white;
+    border: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 50px;
+    cursor: pointer;
+    margin-bottom: 2rem;
+    font-size: 1rem;
+}
+
+#generate-btn:hover{
+    transform: translateY(-2px);
+    box-shadow: 0 6px 10px darkslateblue;
+}
+
+#generate-btn:active{
+    transform: translateY(0px);
+}
+
+.palette-container{
+    display: grid;
+    gap:1rem;
+    grid-template-columns: repeat(auto-fit,minmax(130px,1fr));
+
+}
+
+.color-box{
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 3px 10px black;
+    transition: transform 0.3s ease-in-out;
+}
+
+.color-box:hover{
+    transform: translateY(-5px);
+}
+
+.color{
+    height:120px;
+    width:100%;
+    cursor:pointer;
+
+}
+.color-info{
+    padding:0.7rem;
+    background-color: white;
+    display:flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 1rem;
+}
+
+.color-hex{
+    font-weight: 500px;
+    letter-spacing: 0.5px;
+}
+
+.copy-btn{
+    cursor:pointer;
+    transition: color 0.2s;
+}
+
+.copy-btn:hover{
+    color:#3F2B96;
+}
+
+@media (max-width: 768px)
+{
+    .palette-container{
+        grid-template-columns: repeat(auto-fit,minmax(100px,1fr));
+    }
+}
